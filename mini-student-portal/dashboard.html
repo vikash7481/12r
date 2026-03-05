@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+</head>
+
+<body>
+
+<h2>Student Dashboard</h2>
+
+<p><b>Name:</b> <span id="name"></span></p>
+<p><b>Email:</b> <span id="email"></span></p>
+<p><b>DOB:</b> <span id="dob"></span></p>
+
+<h3>Courses</h3>
+<div id="courses"></div>
+
+<p><b>Last Visit:</b> <span id="visit"></span></p>
+
+<script>
+
+fetch("ajax/getStudent.php")
+.then(res => res.json())
+.then(data => {
+
+document.getElementById("name").innerHTML = data.name;
+document.getElementById("email").innerHTML = data.email;
+document.getElementById("dob").innerHTML = data.dob;
+
+let courseHTML="";
+
+data.courses.forEach(c=>{
+courseHTML += c.toUpperCase()+"<br>";
+});
+
+document.getElementById("courses").innerHTML = courseHTML;
+
+document.getElementById("visit").innerHTML = data.last_visit;
+
+});
+
+</script>
+
+</body>
+</html>
